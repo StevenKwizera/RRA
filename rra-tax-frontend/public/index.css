@@ -1,0 +1,399 @@
+/* White Login Page Styles */
+.login-container-white {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--white);
+  padding: 1rem;
+}
+
+.login-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 100%;
+  max-width: 1200px;
+  height: 80vh;
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.login-form-section {
+  padding: 3rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: var(--white);
+}
+
+.login-header-white {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.login-logo {
+  height: 80px;
+  margin-bottom: 1.5rem;
+}
+
+.login-header-white h1 {
+  color: var(--rra-green);
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+}
+
+.login-header-white p {
+  color: var(--gray-600);
+  font-size: 1.1rem;
+}
+
+.login-form-white {
+  margin-bottom: 2rem;
+}
+
+.form-group-white {
+  margin-bottom: 1.5rem;
+}
+
+.form-group-white label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  color: var(--gray-700);
+}
+
+.form-group-white input {
+  width: 100%;
+  padding: 1rem;
+  border: 2px solid var(--gray-200);
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.form-group-white input:focus {
+  outline: none;
+  border-color: var(--rra-green);
+  box-shadow: 0 0 0 3px rgba(46, 139, 87, 0.1);
+}
+
+.login-button-white {
+  width: 100%;
+  padding: 1rem;
+  background: linear-gradient(135deg, var(--rra-green), var(--rra-dark-green));
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 1rem;
+}
+
+.login-button-white:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(46, 139, 87, 0.3);
+}
+
+.login-footer-white {
+  text-align: center;
+  padding-top: 2rem;
+  border-top: 1px solid var(--gray-200);
+  margin-top: auto;
+}
+
+.login-footer-white p {
+  color: var(--gray-500);
+  font-size: 0.9rem;
+}
+
+.welcome-section {
+  background: linear-gradient(135deg, var(--rra-green) 0%, var(--rra-blue) 100%);
+  padding: 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+}
+
+.welcome-content h2 {
+  font-size: 2.2rem;
+  margin-bottom: 1rem;
+  font-weight: 700;
+}
+
+.welcome-content p {
+  font-size: 1.1rem;
+  margin-bottom: 2rem;
+  opacity: 0.9;
+}
+
+.feature-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.feature-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 1.1rem;
+}
+
+.feature-icon {
+  font-size: 1.5rem;
+}
+
+/* Updated Dashboard Styles */
+.main-stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin: 2rem 0;
+}
+
+.main-stat-card {
+  background: var(--white);
+  padding: 2.5rem;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-left: 6px solid var(--rra-green);
+}
+
+.stat-main-content {
+  flex: 1;
+}
+
+.stat-title {
+  color: var(--gray-600);
+  font-size: 1rem;
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+}
+
+.stat-main-value {
+  font-size: 2.8rem;
+  font-weight: 800;
+  color: var(--gray-800);
+  margin-bottom: 0.5rem;
+}
+
+.stat-trend {
+  font-weight: 700;
+  font-size: 1rem;
+  padding: 0.4rem 0.8rem;
+  border-radius: 20px;
+  display: inline-block;
+}
+
+.stat-trend.positive {
+  background-color: #d4edda;
+  color: #155724;
+}
+
+.stat-trend.negative {
+  background-color: #f8d7da;
+  color: #721c24;
+}
+
+.stat-icon {
+  font-size: 3rem;
+  margin-left: 1rem;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin-top: 1rem;
+}
+
+.tax-breakdown-card,
+.compliance-metrics-card {
+  background: var(--white);
+  padding: 2rem;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.section-title {
+  color: var(--gray-800);
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid var(--gray-100);
+}
+
+.tax-list-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.tax-item-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.2rem;
+  background: linear-gradient(135deg, var(--gray-50), var(--gray-100));
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  border-left: 4px solid var(--rra-green);
+}
+
+.tax-item-card:hover {
+  transform: translateX(8px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.tax-item-left {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.tax-icon {
+  font-size: 1.5rem;
+  width: 30px;
+  text-align: center;
+}
+
+.tax-name {
+  color: var(--gray-700);
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.tax-value {
+  color: var(--rra-green);
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.metrics-grid-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.metric-card-item {
+  background: linear-gradient(135deg, var(--gray-50), var(--gray-100));
+  padding: 1.5rem;
+  border-radius: 12px;
+  border-left: 4px solid var(--rra-blue);
+  transition: all 0.3s ease;
+}
+
+.metric-card-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.metric-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.8rem;
+}
+
+.metric-title-section {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.metric-icon {
+  font-size: 1.3rem;
+}
+
+.metric-header h4 {
+  color: var(--gray-700);
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.trend-badge {
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 0.3rem 0.7rem;
+  border-radius: 15px;
+}
+
+.trend-badge.positive {
+  background-color: #d4edda;
+  color: #155724;
+}
+
+.trend-badge.negative {
+  background-color: #f8d7da;
+  color: #721c24;
+}
+
+.metric-value-large {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--gray-800);
+  margin-bottom: 0.3rem;
+}
+
+.metric-description {
+  color: var(--gray-600);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .login-content {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+  
+  .welcome-section {
+    display: none;
+  }
+  
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .main-stats-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .login-form-section {
+    padding: 2rem;
+  }
+  
+  .main-stat-card {
+    padding: 1.5rem;
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .stat-icon {
+    margin-left: 0;
+    margin-top: 1rem;
+  }
+  
+  .tax-item-card {
+    flex-direction: column;
+    gap: 0.8rem;
+    text-align: center;
+  }
+  
+  .tax-item-left {
+    justify-content: center;
+  }
+}
