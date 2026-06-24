@@ -1,0 +1,111 @@
+flowchart LR
+  Admin([Administrator])
+  Manager([Manager])
+  Analyst([Analyst])
+  Viewer([Viewer])
+
+  Login((Login))
+  Register((Register User))
+  ChangePassword((Change Password))
+  ViewProfile((View My Profile))
+
+  ViewDashboard((View Dashboard))
+  ViewAnalytics((View Analytics Overview))
+  ViewReports((Generate Reports))
+  ExportReports((Export Reports))
+
+  ManageUsers((Manage Users))
+  ManageDeclarations((Create/Update Declarations))
+  ViewDeclarations((View Declarations))
+  ViewLateDeclarations((View Late Declarations))
+  ViewCompliance((View Compliance Metrics))
+
+  ViewCollections((View Tax Collections))
+  ViewTaxTotals((View Tax Totals))
+  RecalculateTotals((Recalculate Admin Totals))
+
+  SendMessage((Send Message))
+  ReadInbox((Read Inbox))
+  ViewUnreadCount((View Unread Count))
+
+  RequestReset((Request Password Reset))
+  HandleReset((Handle Reset Requests))
+  SendResetLink((Send Reset Link))
+  ConfirmReset((Confirm Reset))
+
+  ViewAuditSummary((View Audit Summary))
+  ViewAuditLogs((View Audit Logs))
+
+  Admin --> Login
+  Manager --> Login
+  Analyst --> Login
+  Viewer --> Login
+
+  Admin --> Register
+  Admin --> ManageUsers
+  Admin --> HandleReset
+  Admin --> SendResetLink
+  Admin --> RecalculateTotals
+  Admin --> ViewAuditLogs
+
+  Manager --> ViewDashboard
+  Analyst --> ViewDashboard
+  Viewer --> ViewDashboard
+
+  Manager --> ViewAnalytics
+  Analyst --> ViewAnalytics
+
+  Manager --> ViewReports
+  Analyst --> ViewReports
+  Manager --> ExportReports
+  Analyst --> ExportReports
+
+  Manager --> ManageDeclarations
+  Analyst --> ManageDeclarations
+  Viewer --> ViewDeclarations
+
+  Manager --> ViewLateDeclarations
+  Analyst --> ViewLateDeclarations
+  Manager --> ViewCompliance
+  Analyst --> ViewCompliance
+
+  Manager --> ViewCollections
+  Analyst --> ViewCollections
+  Viewer --> ViewCollections
+
+  Manager --> ViewTaxTotals
+  Analyst --> ViewTaxTotals
+  Viewer --> ViewTaxTotals
+
+  Admin --> SendMessage
+  Manager --> SendMessage
+  Analyst --> SendMessage
+  Viewer --> SendMessage
+
+  Admin --> ReadInbox
+  Manager --> ReadInbox
+  Analyst --> ReadInbox
+  Viewer --> ReadInbox
+
+  Admin --> ViewUnreadCount
+  Manager --> ViewUnreadCount
+  Analyst --> ViewUnreadCount
+  Viewer --> ViewUnreadCount
+
+  Admin --> RequestReset
+  Manager --> RequestReset
+  Analyst --> RequestReset
+  Viewer --> RequestReset
+
+  Admin --> ChangePassword
+  Manager --> ChangePassword
+  Analyst --> ChangePassword
+  Viewer --> ChangePassword
+
+  Admin --> ViewProfile
+  Manager --> ViewProfile
+  Analyst --> ViewProfile
+  Viewer --> ViewProfile
+
+  Manager --> ViewAuditSummary
+  Analyst --> ViewAuditSummary

@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="1000" viewBox="0 0 1700 1000">
+  <style>
+    .title { font: 700 22px Arial, sans-serif; }
+    .section { font: 700 16px Arial, sans-serif; }
+    .item { font: 13px Arial, sans-serif; }
+    .box { fill: #f7f7f7; stroke: #222; stroke-width: 2; }
+    .inner { fill: #ffffff; stroke: #222; stroke-width: 1.5; }
+    .line { stroke: #333; stroke-width: 1.5; marker-end: url(#arrow); }
+  </style>
+
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,3 L0,6 Z" fill="#333" />
+    </marker>
+  </defs>
+
+  <text x="40" y="40" class="title">RRA Tax Dashboard - System Architecture (Frontend + Backend + Database)</text>
+
+  <!-- Frontend -->
+  <rect x="40" y="80" width="520" height="860" class="box" />
+  <text x="60" y="110" class="section">Frontend (React)</text>
+
+  <rect x="60" y="140" width="480" height="140" class="inner" />
+  <text x="80" y="165" class="section">Pages</text>
+  <text x="80" y="190" class="item">Login, Dashboard, Analytics, Declaration</text>
+  <text x="80" y="210" class="item">Reporting, TotalTaxes, ComplianceRate</text>
+  <text x="80" y="230" class="item">LateDeclaration, InAudit, InImmiscible</text>
+  <text x="80" y="250" class="item">UserManagement, Admin, UserProfile</text>
+  <text x="80" y="270" class="item">Governance, Collaboration, DataIntegration</text>
+
+  <rect x="60" y="310" width="480" height="120" class="inner" />
+  <text x="80" y="335" class="section">Components</text>
+  <text x="80" y="360" class="item">Header, Sidebar, MainLayout</text>
+  <text x="80" y="380" class="item">Dashboard widgets: MainStats, RevenueChart</text>
+  <text x="80" y="400" class="item">ComplianceMetrics, TaxBreakdown</text>
+
+  <rect x="60" y="460" width="480" height="90" class="inner" />
+  <text x="80" y="485" class="section">State & Services</text>
+  <text x="80" y="510" class="item">AuthContext, services/api.js (REST client)</text>
+
+  <!-- Backend -->
+  <rect x="600" y="80" width="620" height="860" class="box" />
+  <text x="620" y="110" class="section">Backend (Spring Boot API)</text>
+
+  <rect x="620" y="140" width="580" height="160" class="inner" />
+  <text x="640" y="165" class="section">Controllers (REST)</text>
+  <text x="640" y="190" class="item">Auth, Users, UserManagement, PasswordReset</text>
+  <text x="640" y="210" class="item">Dashboard, Analytics, Declarations, TaxCollection</text>
+  <text x="640" y="230" class="item">Reports, Messaging, AdminTotals, Taxes</text>
+
+  <rect x="620" y="320" width="580" height="160" class="inner" />
+  <text x="640" y="345" class="section">Services</text>
+  <text x="640" y="370" class="item">AuthService, DashboardService, AnalyticsService</text>
+  <text x="640" y="390" class="item">DeclarationService, ReportService, MessagingService</text>
+  <text x="640" y="410" class="item">PasswordResetService, UserManagementService</text>
+
+  <rect x="620" y="500" width="580" height="160" class="inner" />
+  <text x="640" y="525" class="section">Repositories</text>
+  <text x="640" y="550" class="item">UserRepository, TaxDeclarationRepository</text>
+  <text x="640" y="570" class="item">TaxCollectionRepository, UserMessageRepository</text>
+  <text x="640" y="590" class="item">AuditCaseRepository, AuditLogRepository</text>
+  <text x="640" y="610" class="item">DashboardTotalRepository, PasswordResetRequestRepository</text>
+
+  <rect x="620" y="680" width="580" height="140" class="inner" />
+  <text x="640" y="705" class="section">Security & Config</text>
+  <text x="640" y="730" class="item">SecurityConfig, JwtAuthenticationFilter, JwtUtils</text>
+  <text x="640" y="750" class="item">CORS config, DataInitializer</text>
+
+  <!-- Database -->
+  <rect x="1260" y="140" width="400" height="440" class="box" />
+  <text x="1280" y="170" class="section">Database (PostgreSQL)</text>
+  <text x="1280" y="200" class="item">Tables:</text>
+  <text x="1280" y="225" class="item">users, user_messages, password_reset_requests</text>
+  <text x="1280" y="245" class="item">tax_declarations, tax_collections</text>
+  <text x="1280" y="265" class="item">audit_cases, audit_logs, dashboard_totals</text>
+
+  <!-- External Email -->
+  <rect x="1260" y="620" width="400" height="140" class="box" />
+  <text x="1280" y="650" class="section">External Email (SMTP)</text>
+  <text x="1280" y="675" class="item">Password reset links and notifications</text>
+
+  <!-- Connections -->
+  <line x1="560" y1="500" x2="600" y2="500" class="line" />
+  <text x="500" y="490" class="item">REST API</text>
+
+  <line x1="1220" y1="360" x2="1260" y2="360" class="line" />
+  <text x="1180" y="350" class="item">JPA / JDBC</text>
+
+  <line x1="1100" y1="780" x2="1260" y2="690" class="line" />
+  <text x="1080" y="800" class="item">SMTP</text>
+</svg>

@@ -1,0 +1,31 @@
+# Secrets and local config
+**/application-local.properties
+**/.env
+**/.env.local
+
+# Dependencies and build output
+**/node_modules/
+**/target/
+**/build/
+**/.pnp
+.pnp.js
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Logs and temp files
+*.log
+*.err.log
+*.out.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Nested git (use root repo only)
+rra-tax-frontend/.git/
+
+# Optional large SQL dumps
+extra_sql_dump.sql

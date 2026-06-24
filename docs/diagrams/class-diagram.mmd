@@ -1,0 +1,208 @@
+classDiagram
+  direction LR
+
+  class User {
+    Long id
+    String email
+    String password
+    String name
+    UserRole role
+    String phone
+    String department
+    Boolean active
+    LocalDateTime createdAt
+    LocalDateTime updatedAt
+    LocalDateTime lastLogin
+  }
+
+  class UserMessage {
+    Long id
+    String subject
+    String content
+    Boolean isRead
+    LocalDateTime createdAt
+  }
+
+  class PasswordResetRequest {
+    Long id
+    String userEmail
+    String userName
+    RequestStatus status
+    String adminNotes
+    LocalDateTime handledAt
+    String newPassword
+    String resetTokenHash
+    LocalDateTime tokenExpiresAt
+    LocalDateTime tokenUsedAt
+    Boolean triggeredByAdmin
+    LocalDateTime requestedAt
+    LocalDateTime emailSentAt
+  }
+
+  class TaxDeclaration {
+    Long id
+    String declarationNumber
+    String taxpayerId
+    String taxpayerName
+    TaxType taxType
+    BigDecimal declaredAmount
+    LocalDate declarationDate
+    LocalDate dueDate
+    LocalDate submissionDate
+    DeclarationStatus status
+    Boolean isLate
+    Integer lateDays
+    BigDecimal penaltyAmount
+    String province
+    String district
+    Integer fiscalYear
+    Integer fiscalQuarter
+    Integer fiscalMonth
+    String remarks
+    LocalDateTime createdAt
+  }
+
+  class TaxCollection {
+    Long id
+    TaxType taxType
+    BigDecimal amount
+    LocalDate collectionDate
+    String taxpayerId
+    String taxpayerName
+    String province
+    String district
+    String sector
+    String paymentMethod
+    String transactionReference
+    Integer fiscalYear
+    Integer fiscalQuarter
+    Integer fiscalMonth
+    CollectionStatus status
+    LocalDateTime createdAt
+  }
+
+  class AuditLog {
+    Long id
+    Long userId
+    String userEmail
+    String action
+    String resourceType
+    Long resourceId
+    String ipAddress
+    String details
+    LocalDateTime createdAt
+  }
+
+  class AuditCase {
+    Long id
+    String caseId
+    String taxpayerId
+    String taxpayerName
+    AuditType auditType
+    RiskLevel riskLevel
+    AuditStatus status
+    LocalDate startDate
+    LocalDate expectedEndDate
+    LocalDate actualEndDate
+    String auditorName
+    String detectedDiscrepancy
+    LocalDateTime createdAt
+    LocalDateTime updatedAt
+  }
+
+  class DashboardTotal {
+    Long id
+    PeriodType period
+    LocalDate startDate
+    LocalDate endDate
+    BigDecimal totalCollected
+    Long totalDeclarations
+    Long lateDeclarations
+    Double complianceRate
+    Long inAudit
+    Long inImmiscible
+    Long paymentDelay
+    LocalDateTime createdAt
+    LocalDateTime updatedAt
+  }
+
+  class UserRole <<enumeration>> {
+    ADMINISTRATOR
+    MANAGER
+    ANALYST
+    VIEWER
+  }
+
+  class TaxType <<enumeration>> {
+    VAT
+    INCOME_TAX
+    CORPORATE_TAX
+    CUSTOMS_DUTY
+    EXCISE_DUTY
+    PROPERTY_TAX
+    WITHHOLDING_TAX
+    OTHER
+  }
+
+  class CollectionStatus <<enumeration>> {
+    PENDING
+    COMPLETED
+    VERIFIED
+    DISPUTED
+  }
+
+  class DeclarationStatus <<enumeration>> {
+    PENDING
+    SUBMITTED
+    UNDER_REVIEW
+    APPROVED
+    REJECTED
+    LATE
+  }
+
+  class RequestStatus <<enumeration>> {
+    PENDING
+    APPROVED
+    REJECTED
+    COMPLETED
+  }
+
+  class AuditType <<enumeration>> {
+    DESK_AUDIT
+    FIELD_AUDIT
+    COMPREHENSIVE
+    ISSUE_ORIENTED
+    REFUND_AUDIT
+  }
+
+  class RiskLevel <<enumeration>> {
+    LOW
+    MEDIUM
+    HIGH
+    CRITICAL
+  }
+
+  class AuditStatus <<enumeration>> {
+    SCHEDULED
+    IN_PROGRESS
+    PENDING_INFO
+    REVIEW
+    CLOSED
+    APPEAL
+  }
+
+  class PeriodType <<enumeration>> {
+    TODAY
+    WEEK
+    MONTH
+    QUARTER
+    YEAR
+  }
+
+  User "1" <-- "0..*" UserMessage : sender
+  User "1" <-- "0..*" UserMessage : recipient
+
+  User "1" <-- "0..*" PasswordResetRequest : user
+  User "0..1" <-- "0..*" PasswordResetRequest : handledByAdmin
+
+  TaxDeclaration ..> TaxCollection : uses TaxType
