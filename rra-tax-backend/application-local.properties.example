@@ -1,0 +1,41 @@
+# =============================================================================
+# OPTION A — Gmail SMTP (recommended; no Brevo)
+# =============================================================================
+# 1. Copy this file to:  application-local.properties  (same folder as pom.xml)
+# 2. Fill in your Gmail and App Password (see steps below)
+# 3. Restart the backend
+#
+# Gmail App Password steps:
+#   - Google Account → Security → turn on 2-Step Verification
+#   - Security → App passwords → create app "RRA Tax Dashboard"
+#   - Use the 16-character password (no spaces) as SPRING_MAIL_PASSWORD
+# =============================================================================
+
+RRA_MAIL_PROVIDER=smtp
+RRA_MAIL_BREVO_KEY=
+
+MAIL_FROM=kwizerasteven2000@gmail.com
+MAIL_SENDER_NAME=RRA Tax Dashboard
+
+SPRING_MAIL_HOST=smtp.gmail.com
+SPRING_MAIL_PORT=587
+SPRING_MAIL_USERNAME=kwizerasteven2000@gmail.com
+SPRING_MAIL_PASSWORD=your-16-char-google-app-password-here
+SPRING_MAIL_SSL_TRUST=smtp.gmail.com
+
+# =============================================================================
+# OPTION B — Outlook / Microsoft 365 SMTP
+# =============================================================================
+# RRA_MAIL_PROVIDER=smtp
+# MAIL_FROM=you@outlook.com
+# SPRING_MAIL_HOST=smtp.office365.com
+# SPRING_MAIL_PORT=587
+# SPRING_MAIL_USERNAME=you@outlook.com
+# SPRING_MAIL_PASSWORD=your-outlook-password-or-app-password
+
+# =============================================================================
+# OPTION C — Brevo (only if you prefer it)
+# =============================================================================
+# RRA_MAIL_PROVIDER=brevo
+# MAIL_FROM=verified-sender@yourdomain.com
+# RRA_MAIL_BREVO_KEY=xkeysib-your-brevo-api-key
