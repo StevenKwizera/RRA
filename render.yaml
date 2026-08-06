@@ -1,0 +1,55 @@
+databases:
+  - name: rra-tax-dashboard-db
+    databaseName: rra_tax_db
+    user: rra_tax_user
+    plan: free
+
+services:
+  - type: web
+    name: rra-tax-dashboard-api-steven
+    runtime: docker
+    rootDir: rra-tax-backend
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /api
+    envVars:
+      - key: DB_HOST
+        fromDatabase:
+          name: rra-tax-dashboard-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: rra-tax-dashboard-db
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: rra-tax-dashboard-db
+          property: database
+      - key: SPRING_DATASOURCE_USERNAME
+        fromDatabase:
+          name: rra-tax-dashboard-db
+          property: user
+      - key: SPRING_DATASOURCE_PASSWORD
+        fromDatabase:
+          name: rra-tax-dashboard-db
+          property: password
+      - key: JWT_SECRET
+        generateValue: true
+      - key: RRA_FRONTEND_URL
+        value: https://rra-tax-dashboard-steven.onrender.com
+      - key: APP_RESET_PASSWORD_URL
+        value: https://rra-tax-dashboard-steven.onrender.com/reset-password
+
+  - type: web
+    name: rra-tax-dashboard-steven
+    runtime: static
+    rootDir: rra-tax-frontend
+    buildCommand: npm install && DISABLE_ESLINT_PLUGIN=true npm run build
+    staticPublishPath: ./build
+    envVars:
+      - key: REACT_APP_API_URL
+        value: https://rra-tax-dashboard-api-steven.onrender.com/api
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
